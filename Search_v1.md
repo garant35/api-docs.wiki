@@ -22,6 +22,8 @@
 | `cena_user` | `float`   | Цена потребителя                               |
 | `office` | `string`  | Склад                                          |
 | `ost` | `integer`  | Остаток на складе                              |
+| `attach` | `integer`  | Минимальный заказ                              |
+| `original` | `integer`  | Признак совпадения с поисковым артикулем       |
 | `delivery_time` | `integer` | Ожидаемый срок поставки (в днях)               |
 | `delivery_time_gar` | `integer` | Гарантированный срок поставки (в днях)         |
 | `probability` | `integer` | Вероятность поставки, %                        |
