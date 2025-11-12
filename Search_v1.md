@@ -47,7 +47,6 @@ Content-Type: application/json
 ```
 
 ## Пример ответа:
-POST /api/search_v1.php HTTP/1.1
 Content-Type: application/json
 
 ```
