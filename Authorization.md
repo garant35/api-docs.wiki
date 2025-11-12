@@ -1,34 +1,32 @@
 # Авторизация в API
 
-**Метод:** `POST /authorization`
+**Метод:** `POST authorization`
 
-## Параметры:
+### Параметры:
 
-- `authorizationCode` — строка авторизационного кода
+| Название           | Тип   | Обязателен | Описание                    |
+|--------------------|--------|------------|-----------------------------|
+| `authorizationCode`| string | да         | Код авторизации, выданный приложению |
 
-## Ответ:
+---
 
-```json
-{
-  "Response": {
-    "entity": {
-      "token": "string",
-      "type": "Bearer"
-    },
-    "errors": [],
-    "warnings": []
-  }
-}
-```
+### Ответ:
+
+| Поле    | Тип   | Описание                                                     |
+|---------|--------|--------------------------------------------------------------|
+| `token` | string | Токен для авторизации последующих запросов                   |
+| `type`  | string | Тип токена, например `Bearer`                                |
+| `expiresAt`  | string | Срок жизни токена (можно запросить индивидуальную настройку) |
 
 ## Пример:
-```POST /authorization?json HTTP/1.1
+POST /api/authorization.php HTTP/1.1
+```
 Content-Type: application/json
 
 {
   "Request": {
     "RequestData": {
-      "authorizationCode": "SAIUUCJIAMEJHFIUA33SA"
+      "authorizationCode": "61720f2cdeed4b93cd229f0a27dc4f2f"
     }
   }
 }
@@ -39,12 +37,12 @@ Content-Type: application/json
 {
   "Response": {
     "entity": {
-      "token": "n439fn3nn2jsoasmnsh437dnbc94b48cb",
-      "type": "Bearer"
+      "token": "b8bbf7d8c08d3d67dcb16a9c6d4e27e6",
+      "type": "Bearer",
+      "expiresAt": "2025-11-11 15:02:00"
     },
     "errors": [],
     "warnings": []
   }
 }
-
 ```
